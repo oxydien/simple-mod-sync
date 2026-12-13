@@ -1,10 +1,8 @@
 package dev.oxydien.simpleModSync.ui.widgets;
 
-import dev.oxydien.simpleModSync.log.Log;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
@@ -68,7 +66,7 @@ public class LabelBox extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         if (this.cachedLines == null || this.cachedLines.isEmpty()) return;
 
         int currentY = this.getY();

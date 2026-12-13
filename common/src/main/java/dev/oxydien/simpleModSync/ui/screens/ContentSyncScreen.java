@@ -16,12 +16,13 @@ import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,12 +52,12 @@ public class ContentSyncScreen extends Screen {
 
         // Progress bar
         TotalSyncProgress barWidget = new TotalSyncProgress(0, 0, this.width, heightOffset, this.progressHelper);
-        this.addRenderableOnly(barWidget);
+        this.addRenderableWidget(barWidget);
 
 
         // Title
         Component titleText = Component.translatable("simple_mod_sync.ui.content_screen.title").withColor(0xFF3DF6B4);
-        this.addRenderableOnly(
+        this.addRenderableWidget(
                 new MultiLineTextWidget(this.width / 2 - titleText.getString().length() - 30, 10, titleText, this.font));
 
 
@@ -81,15 +82,15 @@ public class ContentSyncScreen extends Screen {
 
         var btnY = this.height - btnHeight - 5;
         // - Sync button
-        this.addRenderableWidget(new Button.Builder(Component.translatable("simple_mod_sync.ui.content_screen.sync_button"), (_) -> this.startSync())
+        this.addRenderableWidget(Button.builder(Component.translatable("simple_mod_sync.ui.content_screen.sync_button"), (_) -> this.startSync())
                 .pos(this.width / 2 - btnWidth - btnHalfWidth - 5, btnY).size(btnWidth, btnHeight).build());
 
         // - Settings button
-        this.addRenderableWidget(new Button.Builder(Component.translatable("simple_mod_sync.ui.content_screen.settings_button"), (_) -> SettingsModalHandler.open(this))
+        this.addRenderableWidget(Button.builder(Component.translatable("simple_mod_sync.ui.content_screen.settings_button"), (_) -> SettingsModalHandler.open(this))
                 .pos(this.width / 2 - btnHalfWidth, btnY).size(btnWidth, btnHeight).build());
 
         // - Back button
-        this.addRenderableWidget(new Button.Builder(Component.translatable("simple_mod_sync.ui.content_screen.back_button"), (_) -> Minecraft.getInstance().setScreenAndShow(this.parent))
+        this.addRenderableWidget(Button.builder(Component.translatable("simple_mod_sync.ui.content_screen.back_button"), (_) -> Minecraft.getInstance().setScreenAndShow(this.parent))
                 .pos(this.width / 2 + btnHalfWidth + 5, btnY).size(btnWidth, btnHeight).build());
     }
 
@@ -116,8 +117,8 @@ public class ContentSyncScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         if (this.worker == null && SimpleModSync.getInstance().syncWorker != null) {
             this.schema = SimpleModSync.getInstance().syncSchema;
             this.worker = SimpleModSync.getInstance().syncWorker;
@@ -125,7 +126,7 @@ public class ContentSyncScreen extends Screen {
         }
 
         if (this.contentList != null) {
-            this.contentList.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            this.contentList.extractRenderState(guiGraphics);
         }
 
         if (this.worker != null && this.worker.getStatus().isError()) {
@@ -192,7 +193,7 @@ public class ContentSyncScreen extends Screen {
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+        public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
             // Update positions in case heights changed
             this.updatePositions();
 
@@ -201,7 +202,7 @@ public class ContentSyncScreen extends Screen {
 
             for (ContentProgressWidget widget : this.entries) {
                 if (this.isWidgetVisible(widget)) {
-                    widget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+                    widget.extractRenderState(guiGraphics);
                 }
             }
 
@@ -239,7 +240,7 @@ public class ContentSyncScreen extends Screen {
         @Override
         public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
             if (this.isMouseOver(mouseX, mouseY)) {
-                this.scrollAmount = Mth.clamp(this.scrollAmount - scrollY * 10, 0, this.getMaxScroll());
+                this.scrollAmount = Math.clamp(this.scrollAmount - scrollY * 10, 0, this.getMaxScroll());
                 return true;
             }
             return false;
@@ -248,7 +249,7 @@ public class ContentSyncScreen extends Screen {
         @Override
         public boolean mouseDragged(@NotNull MouseButtonEvent event, double mouseX, double mouseY) {
             if (this.scrolling) {
-                this.scrollAmount = Mth.clamp(this.scrollAmount - event.x(), 0, this.getMaxScroll());
+                this.scrollAmount = Math.clamp(this.scrollAmount - event.x(), 0, this.getMaxScroll());
                 return true;
             }
             return super.mouseDragged(event, mouseX, mouseY);
@@ -286,13 +287,13 @@ public class ContentSyncScreen extends Screen {
         }
 
         @Override
-        public @NotNull NarrationPriority narrationPriority() {
-            return NarrationPriority.NONE;
+        public void updateNarration(@NotNull NarrationElementOutput narrationElementOutput) {
+
         }
 
         @Override
-        public void updateNarration(@NotNull NarrationElementOutput narrationElementOutput) {
-
+        public @NonNull NarrationPriority narrationPriority(@NonNull NarrationTrigger narrationTrigger) {
+            return NarrationPriority.NONE;
         }
     }
 }

@@ -87,7 +87,7 @@ public class BasicModalWindow extends Screen {
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
         int borderThickness = 1;
         guiGraphics.fill(topLeftX, topLeftY, topLeftX + modalWidth, topLeftY + modalHeight, 0xFF808080);
         guiGraphics.fill(topLeftX + borderThickness, topLeftY + borderThickness,
@@ -95,7 +95,7 @@ public class BasicModalWindow extends Screen {
 
         guiGraphics.centeredText(this.font, this.title, this.width / 2, topLeftY + 10, 0xFFFFFFFF);
 
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(guiGraphics);
     }
 
     @Override

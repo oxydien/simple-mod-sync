@@ -9,8 +9,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
+import org.jspecify.annotations.NonNull;
 
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
@@ -81,10 +82,10 @@ public class ContentProgressWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int i, int i1, float v) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
         this.fetchData(); // This might not be the most optimized way
 
-        guiGraphics.fill(RenderPipelines.GUI, this.getX(), this.getY(), this.getX() + this.getWidth(),
+        guiGraphics.fill(GuiPipeline.DEFAULT, this.getX(), this.getY(), this.getX() + this.getWidth(),
                 this.getY() + this.getHeight(), 0xa0000000);
 
         if (this.status != null) {
@@ -123,6 +124,6 @@ public class ContentProgressWidget extends AbstractWidget {
     }
 
     @Override
-    protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
+    protected void updateWidgetNarration(@NonNull NarrationElementOutput narrationElementOutput) {
     }
 }

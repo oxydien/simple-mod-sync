@@ -12,7 +12,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jetbrains.annotations.NotNull;
@@ -43,14 +43,17 @@ public final class TotalSyncStatus extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float v) {
+    public void extractWidgetRenderState(@NotNull GuiGraphicsExtractor guiGraphics) {
+        var mouseX = guiGraphics.mouseX();
+        var mouseY = guiGraphics.mouseY();
+
         if (this.syncWorker == null) {
             this.syncWorker = SimpleModSync.getInstance().syncWorker;
         }
 
         if (this.isFocused() || mouseX < this.x + SIZE && mouseX > this.x && mouseY < this.y + SIZE && mouseY > this.y)
         {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, BACKGROUND, this.x, this.y, SIZE, SIZE);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, BACKGROUND, this.x, this.y, SIZE, SIZE);
         }
 
         if (syncWorker == null) {
@@ -81,11 +84,6 @@ public final class TotalSyncStatus extends AbstractWidget {
     @Override
     public boolean isFocused() {
         return this.isFocused;
-    }
-
-    @Override
-    public @NotNull NarrationPriority narrationPriority() {
-        return NarrationPriority.NONE;
     }
 
     @Override

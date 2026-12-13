@@ -37,7 +37,7 @@ public class TitleScreenMixin extends Screen {
         final int heightOffset = 3;
 
         TotalSyncProgress barWidget = new TotalSyncProgress(0, 0, this.width, heightOffset, progressHelper);
-        this.addRenderableOnly(barWidget);
+        this.addRenderableWidget(barWidget);
 
         SyncWorker worker = SimpleModSync.getInstance().syncWorker;
 

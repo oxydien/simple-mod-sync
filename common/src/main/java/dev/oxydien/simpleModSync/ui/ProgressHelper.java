@@ -6,7 +6,7 @@ import dev.oxydien.simpleModSync.content.ContentType;
 import dev.oxydien.simpleModSync.content.SyncStatus;
 import dev.oxydien.simpleModSync.content.handler.ContentHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 import java.util.Iterator;
@@ -73,11 +73,11 @@ public class ProgressHelper {
     }
 
     public void drawStatusIcon(SyncStatus syncStatus, GuiGraphicsExtractor guiGraphics, int x, int y, int margin) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.getStateIcon(syncStatus), x + margin, y + margin, 0, 0, 10, 10, 10, 10);
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.getStateIcon(syncStatus), x + margin, y + margin, 0, 0, 10, 10, 10, 10);
     }
 
     public void drawContentTypeIcon(ContentType type, GuiGraphicsExtractor guiGraphics, int x, int y, int margin) {
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, this.getContentTypeIcon(type), x + margin, y + margin, 0, 0, 10, 10, 10, 10);
+        guiGraphics.blit(GuiPipeline.TEXTURED, this.getContentTypeIcon(type), x + margin, y + margin, 0, 0, 10, 10, 10, 10);
     }
 
     public void drawLoadingIcon(GuiGraphicsExtractor guiGraphics, int x, int y) {
@@ -88,7 +88,7 @@ public class ProgressHelper {
             frameOffset = 0;
         }
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, LOADING_ICON, x, y, 0, 16 * frameOffset, 16, 16, 16, 128);
+        guiGraphics.blit(GuiPipeline.TEXTURED, LOADING_ICON, x, y, 0, 16 * frameOffset, 16, 16, 16, 128);
     }
 
     private Identifier getStateIcon(SyncStatus syncStatus) {
